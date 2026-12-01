@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="web">
+  <title>目录 01 · 一张桌子 · 我眼中的华科大</title>
+  <meta name="description" content="宿舍桌面的交互页：点一点电脑、平板、钥匙串、台灯、杯子和绿萝。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239E2B25'/%3E%3Ctext x='8' y='12' font-family='monospace' font-size='11' font-weight='bold' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">H</span>
+        <span class="brand__name">我眼中的华科大</span>
+        <span class="brand__sub">华中科技大学 · 新生实践课</span>
+      </a>
+      <nav class="nav__links" aria-label="页面导航">
+        <a class="nav__link" href="about.html" aria-current="page">自我介绍</a>
+        <a class="nav__link" href="hust.html">关于华科</a>
+        <a class="nav__link" href="level1.html">小游戏</a>
+        <a class="nav__link" href="thanks.html">致谢</a>
+      </nav>
+      <a class="nav__cta" href="index.html#entries">目录</a>
+    </div>
+  </header>
+
+  <main class="dorm-page">
+    <div class="wrap">
+      <div class="dorm-head">
+        <div>
+          <p class="mono">目录 01 / 自我介绍</p>
+          <h1>一张桌子</h1>
+          <!-- COPY: 自我介绍 START —— 换成你自己的话就行 -->
+          <p>
+            我是华科的一名新生。开学到现在，待得最久的地方就是这张桌子：
+            上课、写作业、发呆，全在这里发生。下面这张是按实拍照片重画的插画，
+            桌面上的每样东西都有个开关，点一下，它会告诉你一点关于我的事。
+          </p>
+          <!-- COPY: 自我介绍 END -->
+        </div>
+        <div class="dorm-tools">
+          <button class="btn btn--ghost" id="resetAll" type="button">全部还原</button>
+        </div>
+      </div>
+
+      <div class="scene-wrap">
+        <div class="scene" id="scene">
+          <img class="scene__bg" src="assets/dorm/desk_bg.png" width="1200" height="900"
+               alt="宿舍桌面的扁平插画：书架、洞洞板，桌面上放着电脑、平板、台灯、杯子和绿萝">
+
+          <button class="fit fit--keychain" data-obj="keychain" type="button" aria-pressed="false" aria-label="钥匙串"
+                  style="--l:26.83;--t:40.22;--w:10.17;--h:18.67">
+            <img class="fit__img" src="assets/dorm/keychain.png" width="122" height="168" alt="">
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">钥匙串</span>
+          </button>
+
+          <button class="fit fit--laptop" data-obj="laptop" type="button" aria-pressed="false" aria-label="电脑"
+                  style="--l:24.83;--t:57.56;--w:22.33;--h:30.56">
+            <img class="fit__off" src="assets/dorm/laptop.png" width="268" height="275" alt="">
+            <img class="fit__on" src="assets/dorm/laptop_on.png" width="268" height="275" alt="">
+            <video class="laptop-video" id="pcVideo" muted loop playsinline preload="none">
+              <source src="assets/tom-and-jerry.mp4" type="video/mp4">
+            </video>
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">电脑</span>
+          </button>
+
+          <button class="fit fit--tablet" data-obj="tablet" type="button" aria-pressed="false" aria-label="平板"
+                  style="--l:51.67;--t:64.22;--w:17.67;--h:22.78">
+            <img class="fit__off" src="assets/dorm/tablet.png" width="212" height="205" alt="">
+            <img class="fit__on" src="assets/dorm/tablet_on.png" width="212" height="205" alt="">
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">平板</span>
+          </button>
+
+          <button class="fit fit--lamp" data-obj="lamp" type="button" aria-pressed="false" aria-label="台灯"
+                  style="--l:66.25;--t:42.44;--w:10.67;--h:29.11">
+            <img class="fit__off" src="assets/dorm/lamp.png" width="128" height="262" alt="">
+            <img class="fit__on" src="assets/dorm/lamp_on.png" width="128" height="262" alt="">
+            <span class="lamp-glow" aria-hidden="true"></span>
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">台灯</span>
+          </button>
+
+          <button class="fit fit--cup" data-obj="cup" type="button" aria-pressed="false" aria-label="杯子"
+                  style="--l:71.83;--t:72.44;--w:7.00;--h:9.56">
+            <img class="fit__off" src="assets/dorm/cup.png" width="84" height="86" alt="">
+            <img class="fit__on" src="assets/dorm/cup_tipped.png" width="84" height="86" alt="">
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">杯子</span>
+          </button>
+
+          <button class="fit fit--thermos" data-obj="thermos" type="button" aria-pressed="false" aria-label="保温杯"
+                  style="--l:79.33;--t:68.67;--w:6.17;--h:12.89">
+            <img class="fit__off" src="assets/dorm/thermos.png" width="74" height="116" alt="">
+            <img class="fit__on" src="assets/dorm/thermos_tipped.png" width="74" height="116" alt="">
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">保温杯</span>
+          </button>
+
+          <button class="fit fit--pothos" data-obj="pothos" type="button" aria-pressed="false" aria-label="绿萝"
+                  style="--l:71.00;--t:10.22;--w:23.50;--h:25.33">
+            <img class="fit__img" src="assets/dorm/pothos.png" width="282" height="228" alt="">
+            <span class="fit__ring" aria-hidden="true"></span>
+            <span class="fit__tag" aria-hidden="true">绿萝</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="mono" style="margin-top:var(--sp-5)">点一下桌面上的东西 · 再点一次还原</p>
+    </div>
+  </main>
+
+  <div class="tipbar" id="tipbar" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>我眼中的华科大 · 目录 01 自我介绍</p>
+      <p class="footer__meta">插画：按宿舍桌面实拍重绘 · 七个可点物件</p>
+    </div>
+  </footer>
+
+  <script src="js/dorm.js"></script>
+</body>
+</html>
