@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="web">
+  <title>我眼中的华科大 · 首页</title>
+  <meta name="description" content="华中科技大学新生实践课作业：一张宿舍桌子、关于华科的介绍、一个荷叶音游，和一页致谢。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239E2B25'/%3E%3Ctext x='8' y='12' font-family='monospace' font-size='11' font-weight='bold' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">H</span>
+        <span class="brand__name">我眼中的华科大</span>
+        <span class="brand__sub">华中科技大学 · 新生实践课</span>
+      </a>
+      <nav class="nav__links" aria-label="页面导航">
+        <a class="nav__link" href="about.html">自我介绍</a>
+        <a class="nav__link" href="hust.html">关于华科</a>
+        <a class="nav__link" href="level1.html">小游戏</a>
+        <a class="nav__link" href="thanks.html">致谢</a>
+      </nav>
+      <a class="nav__cta" href="#entries">目录</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 南大门照片铺满 -->
+    <section class="hero-full">
+      <img class="hero-full__img" src="assets/gate-hero.jpg" width="1600" height="717"
+           alt="华中科技大学南大门：校名匾额、旗杆与两侧的树">
+      <div class="hero-full__scrim" aria-hidden="true"></div>
+      <div class="hero-full__text wrap">
+        <p class="hero-full__eyebrow">FRESHMAN PRACTICE · 2026</p>
+        <h1>我眼中的华科大</h1>
+      </div>
+      <p class="hero-full__caption">南大门 · 实拍</p>
+      <p class="hero-full__scroll">SCROLL ↓</p>
+    </section>
+
+    <!-- 四个目录 -->
+    <section class="entries" id="entries">
+      <div class="wrap">
+        <div class="entries__head">
+          <div>
+            <p class="mono">CONTENTS · 目录</p>
+          </div>
+          <p class="mono">04 个条目 / 01 个可玩</p>
+        </div>
+
+        <div class="entries__grid">
+          <a class="entry" href="about.html">
+            <span class="entry__no">01 / 自我介绍</span>
+            <svg class="entry__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="12" rx="1.5"/>
+              <path d="M9 20h6M12 16v4M7 12l3-4 3 3 4-5"/>
+            </svg>
+            <h3 class="entry__title">一张桌子</h3>
+            <p class="entry__desc">宿舍里的桌子、七个可以点的开关：电脑、平板、钥匙串、台灯、杯子、保温杯，还有一盆绿萝。</p>
+            <p class="entry__go"><span>进去看看</span><span>→</span></p>
+          </a>
+
+          <a class="entry" href="hust.html">
+            <span class="entry__no">02 / 关于华科</span>
+            <svg class="entry__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 21h18M5 21V9l7-5 7 5v12"/>
+              <path d="M9 21v-6h6v6M9 11h1M14 11h1"/>
+            </svg>
+            <h3 class="entry__title">这所学校</h3>
+            <p class="entry__desc">校史沿革、学科与科研、校园与环境、人才培养、文化与精神，五个小节。</p>
+            <p class="entry__go"><span>读一读</span><span>→</span></p>
+          </a>
+
+          <a class="entry" href="level1.html">
+            <span class="entry__no">03 / 玩点游戏</span>
+            <svg class="entry__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="2" y="7" width="20" height="11" rx="4"/>
+              <path d="M7 10v4M5 12h4M15.5 11.5h.01M18 13.5h.01"/>
+            </svg>
+            <h3 class="entry__title">荷塘节拍</h3>
+            <p class="entry__desc">醉晚亭湖上的音游：跟着 60 BPM 的拍子按 L 和 X，让青蛙跳过一片片荷叶。</p>
+            <p class="entry__go"><span>开始游戏</span><span>→</span></p>
+          </a>
+
+          <a class="entry" href="thanks.html">
+            <span class="entry__no">04 / 致谢与祝福</span>
+            <svg class="entry__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/>
+            </svg>
+            <h3 class="entry__title">给看完的你</h3>
+            <p class="entry__desc">感谢与祝福，留给看完这四个目录的你。</p>
+            <p class="entry__go"><span>看一眼</span><span>→</span></p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>我眼中的华科大 · 华中科技大学 新生实践课作业</p>
+      <p class="footer__meta">目录 01 自我介绍 · 02 关于华科 · 03 玩点游戏 · 04 致谢</p>
+    </div>
+  </footer>
+</body>
+</html>

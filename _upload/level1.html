@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="dsh-design" content="web">
+  <title>第一章 · 荷塘节拍 · 我眼中的华科大</title>
+  <meta name="description" content="醉晚亭湖上的荷叶节奏小游戏：跟着拍子按 L 长荷叶、按 X 压荷花，让青蛙跳到终点。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%239E2B25'/%3E%3Ctext x='8' y='12' font-family='monospace' font-size='11' font-weight='bold' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark" aria-hidden="true">H</span>
+        <span class="brand__name">我眼中的华科大</span>
+        <span class="brand__sub">华中科技大学 · 新生实践课</span>
+      </a>
+      <nav class="nav__links" aria-label="页面导航">
+        <a class="nav__link" href="about.html">自我介绍</a>
+        <a class="nav__link" href="hust.html">关于华科</a>
+        <a class="nav__link" href="level1.html" aria-current="page">小游戏</a>
+        <a class="nav__link" href="thanks.html">致谢</a>
+      </nav>
+      <a class="nav__cta" href="index.html#entries">目录</a>
+    </div>
+  </header>
+
+  <main class="game-page">
+    <div class="wrap">
+      <div class="game-bar">
+        <a class="game-bar__back" href="index.html">← 返回首页</a>
+        <span class="game-bar__title">CHAPTER 01 · <span>荷塘节拍</span></span>
+        <span class="game-bar__spacer"></span>
+        <button class="sound-toggle" id="soundBtn" type="button" aria-pressed="true">音效 开</button>
+      </div>
+
+      <div class="game-layout">
+        <div class="game-main">
+          <div class="hud">
+            <div class="hud__item">
+              <span class="hud__label">生命</span>
+              <div class="hud__lives" id="lives" aria-label="剩余生命">
+                <svg class="heart" viewBox="0 0 11 10" aria-hidden="true"><path d="M2 0h3v1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1H4V9H3V8H2V7H1V6H0V3h1V1h1z"/></svg>
+                <svg class="heart" viewBox="0 0 11 10" aria-hidden="true"><path d="M2 0h3v1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1H4V9H3V8H2V7H1V6H0V3h1V1h1z"/></svg>
+                <svg class="heart" viewBox="0 0 11 10" aria-hidden="true"><path d="M2 0h3v1h1V0h3v1h1v1h1v3h-1v1h-1v1h-1v1h-1v1H4V9H3V8H2V7H1V6H0V3h1V1h1z"/></svg>
+              </div>
+            </div>
+            <div class="hud__item">
+              <span class="hud__label">拍</span>
+              <span class="hud__value" id="beatCount">00 / 15</span>
+            </div>
+            <div class="hud__item">
+              <span class="hud__label">命中</span>
+              <span class="hud__value" id="accuracy">100%</span>
+            </div>
+            <div class="hud__item">
+              <span class="hud__label">状态</span>
+              <span class="hud__value hud__value--sm" id="rankText">待开始</span>
+            </div>
+          </div>
+
+          <div class="stage" id="stage">
+            <canvas id="board" class="stage__canvas" width="1536" height="1024"
+                    role="img" aria-label="醉晚亭湖面俯视：荷叶、荷花与一只青蛙，青蛙在左下角，终点小旗在右上角"></canvas>
+            <span class="stage__corner stage__corner--tl" aria-hidden="true"></span>
+            <span class="stage__corner stage__corner--tr" aria-hidden="true"></span>
+            <span class="stage__corner stage__corner--bl" aria-hidden="true"></span>
+            <span class="stage__corner stage__corner--br" aria-hidden="true"></span>
+            <div class="toast-layer" id="toasts" aria-live="polite"></div>
+
+            <div class="overlay" id="overlayStart">
+              <div class="overlay__inner">
+                <p class="overlay__kicker">CHAPTER 01</p>
+                <h1 class="overlay__title">荷塘节拍</h1>
+                <p class="overlay__text">
+                  青蛙每拍往右或往上跳一格，方向它自己定。你要在<strong>拍子落下的那一瞬间</strong>
+                  按键：<b>水面按 L</b> 长荷叶，<b>荷花按 X</b> 压成荷叶，<b>已经是荷叶就不用按</b>。
+                </p>
+                <p class="overlay__text">
+                  每拍 ±0.2 秒内按键才算数，早了晚了都不生成荷叶。开场有两拍预备，
+                  前两跳的荷叶已经铺好，先跟着听。
+                </p>
+                <div class="overlay__actions">
+                  <button class="btn" id="startGame" type="button">开始 · 空格</button>
+                </div>
+                <p class="overlay__text" style="margin-top:var(--sp-4);font-size:var(--fs-14)">
+                  60 BPM · 建议戴耳机 · 三条命
+                </p>
+              </div>
+            </div>
+
+            <div class="overlay" id="overlayEnd" hidden>
+              <div class="overlay__inner">
+                <p class="overlay__kicker" id="endKicker">CLEARED</p>
+                <h2 class="overlay__title" id="endTitle">到岸了</h2>
+                <p class="overlay__text" id="endText"></p>
+                <div class="overlay__stats" id="endStats"></div>
+                <div class="overlay__actions" id="endActions"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="touchpad" aria-label="触屏按键">
+            <button class="touchpad__btn" id="btnL" type="button">L<small>长荷叶</small></button>
+            <button class="touchpad__btn" id="btnX" type="button">X<small>压荷花</small></button>
+          </div>
+
+          <div class="game-foot">
+            <span><kbd>L</kbd> 水面长荷叶　<kbd>X</kbd> 荷花压成荷叶　<kbd>空格</kbd> 开始 / 重来</span>
+            <span>判定窗口 <b>±0.2</b> 秒 · 60 BPM</span>
+          </div>
+        </div>
+
+        <aside class="game-side">
+          <div class="side-card">
+            <h2 class="side-card__title">目标</h2>
+            <p>青蛙在左下角的荷叶上，终点是右上角插着小旗的浮台。它每拍往右或往上跳一格，一共 15 跳。</p>
+          </div>
+          <div class="side-card">
+            <h2 class="side-card__title">怎么按才算数</h2>
+            <p>
+              每一拍只有 <b>±0.2 秒</b> 的判定窗口。青蛙身外的白圈会朝它收拢，
+              白圈压到青蛙身上的那一刻就是拍点 —— 也正好是鼓点。
+            </p>
+            <ul class="side-list">
+              <li><span class="rank-pill rank-pill--perfect">PERFECT</span><span>±0.07 秒</span></li>
+              <li><span class="rank-pill rank-pill--good">GOOD</span><span>±0.13 秒</span></li>
+              <li><span class="rank-pill rank-pill--ok">OK</span><span>±0.20 秒</span></li>
+            </ul>
+            <p>窗口外的按键不判定、不长荷叶，只会提示“早了 / 晚了”。</p>
+          </div>
+          <div class="side-card">
+            <h2 class="side-card__title">什么时候会掉水</h2>
+            <p>拍点到了还没把目标格变成荷叶 —— 青蛙落水；按错键、荷花没压，同样扣一条命。三条命用完，按空格重来，按回车回到目录。</p>
+          </div>
+          <div class="side-card side-card--quiet">
+            <p>开场两拍预备，前两跳的荷叶已经铺好，先跟着听节奏。</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
