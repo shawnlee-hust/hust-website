@@ -1,0 +1,66 @@
+/* 走读华科 · 设计变量
+   站点主色是华科红（校门匾额那种深红），中性色是偏冷的纸白；
+   游戏章节里的蓝绿橙由像素图自己提供，不往整站上铺。 */
+
+:root {
+  /* 颜色 */
+  --bg: #f4f6f7;
+  --bg-deep: #e8ecef;
+  --surface: #ffffff;
+  --surface-2: #eff2f4;
+  --surface-3: #e3e8ec;
+  --line: #d2d8de;
+  --line-soft: #e3e8ec;
+  --text: #16202b;
+  --text-2: #364554;
+  --muted: #5a6875;
+  --primary: #9e2b25;
+  --primary-deep: #7c1f1a;
+  --primary-ink: #ffffff;
+  --accent: #1b5e7a;
+  --accent-2: #14495f;
+  --gold: #a9761c;
+  --ok: #2f6b45;
+  --danger: #b3261e;
+
+  /* 字体 */
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-sans: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+
+  /* 字号阶梯 */
+  --fs-12: 0.75rem;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-24: 1.5rem;
+  --fs-32: 2rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+
+  /* 间距 */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+
+  /* 形状 */
+  --radius: 2px;
+  --radius-pill: 999px;
+  --border: 1px solid var(--line);
+
+  --shadow-hard: 4px 4px 0 rgba(22, 32, 43, 0.1);
+  --shadow-soft: 0 10px 30px rgba(22, 32, 43, 0.08);
+
+  /* 版心 */
+  --wrap: 1180px;
+  --gutter: clamp(20px, 5vw, 64px);
+  --nav-h: 64px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
